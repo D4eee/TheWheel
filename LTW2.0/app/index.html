@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>赌命轮盘 | 大厅</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="obsidian" data-background="dark" data-font="ui-sans">
+    <div class="window-drag-region" aria-hidden="true"></div>
+    <div class="background-stage" aria-hidden="true">
+      <div class="background-layer background-solid"></div>
+      <div class="background-layer background-dark"></div>
+      <div class="background-layer background-gradient"></div>
+      <div class="background-layer background-geometry"></div>
+      <div class="background-layer background-svg"></div>
+      <div class="background-layer background-blur"></div>
+      <img class="background-media image-layer" alt="" />
+      <video class="background-media video-layer" autoplay muted loop playsinline></video>
+    </div>
+    <div class="panel-backdrop" id="panelBackdrop" hidden></div>
+    <div class="bomb-overlay" id="bombOverlay" hidden>
+      <div class="bomb-message" id="bombMessage">踩到雷了！</div>
+    </div>
+
+    <div class="shell">
+      <div class="danger-tools">
+        <button class="danger-trigger trash-trigger" id="trashTrigger" type="button" aria-label="垃圾桶">
+          <svg class="danger-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M21 12h22l2 6h11v5H8v-5h11l2-6Zm2 14h4v24h-4V26Zm14 0h4v24h-4V26ZM18 26h4v24h-4V26Zm28 0h4v24h-4V26ZM16 23h32l-2 30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4l-2-30Z" />
+          </svg>
+        </button>
+
+        <button class="danger-trigger bomb-trigger" id="bombTrigger" type="button" aria-label="数字炸弹">
+          <svg class="danger-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M35 7c2 0 4 1.7 4 3.8 0 1.4-.8 2.6-1.9 3.3l5.7 5.7c7.6 2.4 13.2 9.5 13.2 17.9C56 48.4 45.4 59 32 59S8 48.4 8 35s10.6-24 24-24c2 0 4 .2 5.9.7l-4.7-4.7a3.8 3.8 0 0 1 1.8-.4Zm11.8 6.2 4-4 3 3-4 4-3-3Z" />
+          </svg>
+          <span class="bomb-hover-text">在数字中藏一个炸弹！</span>
+        </button>
+      </div>
+
+      <div class="window-controls">
+        <button class="window-reset-trigger" id="windowResetTrigger" type="button" aria-label="重置页面设置">
+          <svg class="window-reset-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M51.3 18.2V8.8h5.5v20.4H36.4v-5.5h11a17.4 17.4 0 1 0 1.8 17.5l5 2.2A22.9 22.9 0 1 1 51.3 18.2Z" />
+          </svg>
+        </button>
+
+        <button class="window-close-trigger" id="windowCloseTrigger" type="button" aria-label="关闭程序">
+          <svg class="window-close-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M18.7 14.5 32 27.8l13.3-13.3 4.2 4.2L36.2 32l13.3 13.3-4.2 4.2L32 36.2 18.7 49.5l-4.2-4.2L27.8 32 14.5 18.7l4.2-4.2Z" />
+          </svg>
+        </button>
+
+        <button class="settings-trigger" id="settingsTrigger" type="button" aria-label="打开设置" aria-expanded="false">
+          <svg class="gear-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M28.8 5h6.4l1.8 6.7a20.6 20.6 0 0 1 6.5 2.7l6.2-3.2 4.5 4.5-3.2 6.2a20.6 20.6 0 0 1 2.7 6.5L61 30.2v6.4l-6.7 1.8a20.6 20.6 0 0 1-2.7 6.5l3.2 6.2-4.5 4.5-6.2-3.2a20.6 20.6 0 0 1-6.5 2.7L35.2 61h-6.4L27 54.3a20.6 20.6 0 0 1-6.5-2.7l-6.2 3.2-4.5-4.5 3.2-6.2a20.6 20.6 0 0 1-2.7-6.5L3 36.6v-6.4l6.7-1.8a20.6 20.6 0 0 1 2.7-6.5l-3.2-6.2 4.5-4.5 6.2 3.2a20.6 20.6 0 0 1 6.5-2.7L28.8 5Z" />
+            <circle cx="32" cy="32" r="10.5" />
+          </svg>
+        </button>
+      </div>
+
+      <aside class="settings-panel" id="settingsPanel" aria-label="大厅设置">
+        <div class="settings-header">
+          <div>
+            <p class="eyebrow">赌命轮盘</p>
+            <h1>大厅设置</h1>
+          </div>
+          <button class="ghost-button" id="closeSettings" type="button">关闭</button>
+        </div>
+
+        <div class="settings-tabs" role="tablist" aria-label="设置分类">
+          <button class="tab-button active" type="button" data-tab="general">常规设置</button>
+          <button class="tab-button" type="button" data-tab="profile">用户数据</button>
+          <button class="tab-button" type="button" data-tab="about">版本信息</button>
+        </div>
+
+        <section class="tab-panel active" data-panel="general">
+          <label class="field">
+            <span>整体风格</span>
+            <select id="themeSelect">
+              <option value="obsidian">曜石黑金</option>
+              <option value="mist">雾银极简</option>
+              <option value="crimson">赤红戏剧</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>字体</span>
+            <select id="fontSelect">
+              <option value="ui-sans">现代无衬线</option>
+              <option value="ui-rounded">圆角无衬线</option>
+              <option value="ui-serif">高对比衬线</option>
+              <option value="ui-sc">中文衬线</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>字体大小</span>
+            <input id="fontSizeRange" type="range" min="14" max="22" value="16" />
+            <strong id="fontSizeValue">16px</strong>
+          </label>
+
+          <label class="field">
+            <span>大厅缩放</span>
+            <input id="scaleRange" type="range" min="85" max="115" value="100" />
+            <strong id="scaleValue">100%</strong>
+          </label>
+
+          <label class="field">
+            <span>内容宽度</span>
+            <input id="widthRange" type="range" min="920" max="1440" value="1180" />
+            <strong id="widthValue">1180px</strong>
+          </label>
+
+          <label class="field">
+            <span>背景风格</span>
+            <select id="backgroundSelect">
+              <option value="solid">纯色背景</option>
+              <option value="dark">深色氛围</option>
+              <option value="glass">玻璃背景</option>
+              <option value="blur">模糊背景</option>
+              <option value="geometry">几何风格</option>
+              <option value="svg">矢量图背景</option>
+              <option value="transparent">透明背景</option>
+              <option value="image">自定义图片</option>
+              <option value="video">自定义视频</option>
+            </select>
+          </label>
+
+          <label class="field" id="solidColorField" hidden>
+            <span>纯色背景色</span>
+            <input id="solidColorInput" type="color" value="#111111" />
+          </label>
+
+          <label class="field" id="desktopTransparentField">
+            <span>完全透明模式</span>
+            <label class="toggle-row">
+              <input id="desktopTransparentToggle" type="checkbox" />
+              <span>启用原生透明</span>
+            </label>
+            <p class="field-note">桌面打包版会把画布底层切成透明，让你看到后面的桌面或窗口，但整个窗口区域仍然可以正常交互。</p>
+          </label>
+
+          <label class="field" id="controlsOnlyField" hidden>
+            <span>穿透交互控制</span>
+            <label class="toggle-row">
+              <input id="controlsOnlyToggle" type="checkbox" />
+              <span>只与控件交互</span>
+            </label>
+            <p class="field-note">仅在透明背景模式下可用。启用后只有可见控件区域会保留显示和点击，其他区域会真实穿透到桌面或下层窗口。</p>
+          </label>
+
+          <label class="field">
+            <span>色环调色</span>
+            <div class="color-ring-row">
+              <input id="accentColor" class="color-ring-input" type="color" value="#d6b36f" />
+              <strong id="accentColorValue">#D6B36F</strong>
+            </div>
+          </label>
+
+          <label class="field upload-field" id="imageUploadField" hidden>
+            <span>上传图片</span>
+            <input id="imageUpload" type="file" accept="image/*" />
+          </label>
+
+          <label class="field upload-field" id="videoUploadField" hidden>
+            <span>上传视频</span>
+            <input id="videoUpload" type="file" accept="video/*" />
+          </label>
+        </section>
+
+        <section class="tab-panel" data-panel="profile">
+          <label class="field">
+            <span>玩家昵称</span>
+            <input id="playerName" type="text" maxlength="18" value="无畏试炼者" />
+          </label>
+
+          <label class="field">
+            <span>签名</span>
+            <textarea id="playerSignature" rows="4">命是筹码，胆量是门票。</textarea>
+          </label>
+
+          <div class="data-grid">
+            <article class="data-card">
+              <span>今日入场</span>
+              <strong>12</strong>
+            </article>
+            <article class="data-card">
+              <span>最高连胜</span>
+              <strong>07</strong>
+            </article>
+            <article class="data-card">
+              <span>风险评级</span>
+              <strong>A+</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="about">
+          <div class="about-card">
+            <p class="eyebrow">Version</p>
+            <h2>0.1.0 Lobby Prototype</h2>
+            <p>当前版本先完成大厅视觉系统、设置抽屉、背景引擎和基础响应式结构。</p>
+          </div>
+          <div class="about-list">
+            <div>
+              <span>目标平台</span>
+              <strong>macOS / Windows / Android / iOS</strong>
+            </div>
+            <div>
+              <span>当前形态</span>
+              <strong>无依赖前端原型</strong>
+            </div>
+            <div>
+              <span>下一阶段</span>
+              <strong>接入游戏房间与轮盘逻辑</strong>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="lobby-frame lobby-empty" id="lobbyFrame" aria-label="大厅背景舞台"></main>
+
+      <div class="tool-cluster">
+        <button class="tool-trigger" id="toolTrigger" type="button" aria-label="打开工具">
+          <svg class="wrench-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M44.7 8.4c2.8 4.8 2.2 11-1.9 15.2l-7.1-1.6-4 4 1.6 7.1-16 16a6.1 6.1 0 0 1-8.6-8.6l16-16 7.1 1.6 4-4-1.6-7.1c4.2-4.1 10.4-4.7 15.2-1.9l-7.7 7.7 1.8 5.6 5.6 1.8 7.6-7.8Z" />
+          </svg>
+        </button>
+
+        <div class="tool-popover" id="toolPopover" aria-hidden="true">
+          <button class="tool-mini-button" id="numberBallButton" type="button">数字球</button>
+          <button class="tool-mini-button" id="rouletteButton" type="button">转盘</button>
+          <button class="tool-mini-button" id="podiumButton" type="button">奖台</button>
+        </div>
+      </div>
+
+      <button class="droplet-spawner" id="dropletSpawner" type="button" aria-label="创建水滴">
+        <span class="cluster-dot cluster-dot-a"></span>
+        <span class="cluster-dot cluster-dot-b"></span>
+        <span class="cluster-dot cluster-dot-c"></span>
+        <span class="cluster-plus">+</span>
+      </button>
+
+      <div class="droplet-layer" id="dropletLayer" aria-hidden="false"></div>
+      <div class="selection-box" id="selectionBox" hidden></div>
+      <div class="context-menu" id="contextMenu" hidden>
+        <button class="context-menu-button" id="deleteSelectionButton" type="button">删除</button>
+      </div>
+
+      <section class="droplet-editor" id="dropletEditor" hidden>
+        <div class="droplet-editor-header">
+          <strong>水滴编辑</strong>
+          <button class="ghost-button droplet-editor-close" id="closeDropletEditor" type="button">关闭</button>
+        </div>
+        <label class="field compact-field">
+          <span>水滴名称</span>
+          <input id="dropletNameInput" type="text" maxlength="16" placeholder="输入名称" />
+        </label>
+        <p class="droplet-editor-hint" id="dropletEditorHint" hidden>数字球名称按发射顺序自动编号。</p>
+        <label class="field compact-field">
+          <span>水滴颜色</span>
+          <input id="dropletColorInput" type="color" value="#d6b36f" />
+        </label>
+        <label class="field compact-field">
+          <span>尺寸</span>
+          <input id="dropletSizeInput" type="range" min="56" max="180" value="108" />
+        </label>
+        <label class="field compact-field">
+          <span>边缘发光</span>
+          <input id="dropletGlowInput" type="color" value="#f4cb7b" />
+        </label>
+        <label class="field compact-field">
+          <span>漫游碰撞</span>
+          <label class="toggle-row">
+            <input id="dropletWanderToggle" type="checkbox" />
+            <span>开启漫游</span>
+          </label>
+        </label>
+      </section>
+    </div>
+
+    <script src="./bridge.js"></script>
+    <script src="./app.js"></script>
+  </body>
+  </html>

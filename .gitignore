@@ -1,0 +1,19 @@
+.DS_Store
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local backups
+*backup*/
+*backup)/
+
+# Build output
+dist/
+build/
+release/
+windows-electron-build/release/
+
+# Environment files
+.env
+.env.*
